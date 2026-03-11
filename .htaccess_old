@@ -1,0 +1,23 @@
+# Enable RewriteEngine
+RewriteEngine On
+
+# Redirect to index.php if file/directory doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?/$1 [L]
+
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect config files
+<Files "config/database.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Allow access to public files
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
